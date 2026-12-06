@@ -144,6 +144,8 @@ const firebaseConfig = {
   projectId: "antrianby1-b698a",
   appId: "1:696462000438:web:51314bd7a4b03bbd13f397"
 };
+
+const configured = firebaseConfig.apiKey !== "ISI_API_KEY";
 let db=null,auth=null,editing=null,items=[];
 const demoSeed=[
  {id:"a1",name:"someone",userId:"8793258134",vip:true,skipAll:false,live:true},
