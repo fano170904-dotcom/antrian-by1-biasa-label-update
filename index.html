@@ -24,7 +24,22 @@ button{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:poin
 .adminrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #292929;padding:10px;border-radius:12px;margin-top:8px}.adminrow small{color:#888;display:block;margin-top:4px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}
 #login{display:none;margin-top:16px}.loginrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .note{font-size:12px;color:#777;line-height:1.5;margin-top:14px}
-body.overlay{background:transparent;display:block;padding:0;min-height:0}.overlay .app{width:100%;background:transparent;border:0;border-radius:0;padding:8px;box-shadow:none}.overlay header{display:none}.overlay .list{margin-top:0;gap:6px}.overlay .item{background:rgba(0,0,0,.86);border-color:#333;padding:8px 10px;min-height:0;border-radius:12px;gap:10px}.overlay .num{width:36px;height:36px;flex-basis:36px;font-size:17px;border-radius:9px}.overlay .name{font-size:16px}.overlay .meta{font-size:12px;margin-top:3px;gap:6px}.overlay .tag{font-size:10px;padding:4px 7px}.overlay .live{font-size:11px;padding:7px 9px;border-radius:8px}.overlay .toolbar,.overlay #admin{display:none}
+/* Overlay LIVE Studio: desain kartu tetap seperti halaman utama, hanya kanvas luar transparan. */
+body.overlay{background:transparent!important;display:flex;align-items:center;justify-content:center;padding:0;margin:0;width:100%;height:100vh;min-height:100vh;overflow:hidden}
+.overlay .app{width:100%;height:100vh;max-height:100vh;margin:0;background:#030303;border:1px solid #171717;border-radius:28px;padding:clamp(14px,2.2vw,30px);box-shadow:none;overflow:hidden;display:flex;flex-direction:column}
+.overlay header{flex:0 0 auto;display:flex;font-size:clamp(18px,3vw,30px);padding:8px 0 18px;letter-spacing:clamp(2px,0.5vw,5px)}
+.overlay header span{font-size:clamp(18px,2.5vw,24px)}
+.overlay .list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin-top:16px;gap:10px;scrollbar-width:none}
+.overlay .list::-webkit-scrollbar{display:none}
+.overlay .item{flex:0 0 auto;background:#080808;border-color:#292929;padding:clamp(9px,1.5vw,18px);min-height:clamp(68px,8vw,100px);border-radius:18px;gap:clamp(10px,1.5vw,18px)}
+.overlay .item:first-child{border-color:#343434;background:linear-gradient(110deg,#111,#080808)}
+.overlay .num{width:clamp(42px,5vw,66px);height:clamp(42px,5vw,66px);flex:0 0 clamp(42px,5vw,66px);font-size:clamp(19px,2.3vw,30px);border-radius:15px}
+.overlay .name{font-size:clamp(16px,2.2vw,28px)}
+.overlay .meta{font-size:clamp(11px,1.5vw,18px);margin-top:5px;gap:8px}
+.overlay .tag{font-size:clamp(9px,1vw,13px);padding:6px 9px}
+.overlay .live{font-size:clamp(10px,1.3vw,17px);padding:10px 14px;border-radius:11px;flex:0 0 auto}
+.overlay .toolbar,.overlay #admin{display:none!important}
+@media(max-width:520px){.overlay .app{width:100%;height:100vh;padding:12px;border-radius:18px}.overlay .item{min-height:68px;border-radius:14px}.overlay .list{gap:8px}.overlay header{padding-bottom:14px}}
 @media(max-width:520px){body{padding:12px}.app{padding:20px 14px;border-radius:22px}.item{gap:12px;padding:14px 10px;min-height:94px}.num{width:54px;height:54px;flex-basis:54px;border-radius:15px;font-size:24px}.meta{font-size:14px;gap:8px}.live{font-size:13px;padding:10px}.formgrid,.loginrow{grid-template-columns:1fr}.adminrow{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
