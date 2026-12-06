@@ -137,8 +137,13 @@ body.overlay{
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 // CONFIG FIREBASE: ganti nilai di bawah dengan konfigurasi dari Firebase Console.
-const firebaseConfig = {apiKey:"ISI_API_KEY",authDomain:"ISI_PROJECT.firebaseapp.com",databaseURL:"https://ISI_PROJECT-default-rtdb.firebaseio.com",projectId:"ISI_PROJECT",appId:"ISI_APP_ID"};
-const configured = firebaseConfig.apiKey !== "ISI_API_KEY";
+const firebaseConfig = {
+  apiKey: "AIzaSyAfFOwqzR3oB2kZLHeMUHu2qHDi4vPIeDE",
+  authDomain: "antrianby1-b698a.firebaseapp.com",
+  databaseURL: "https://antrianby1-b698a-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "antrianby1-b698a",
+  appId: "1:696462000438:web:51314bd7a4b03bbd13f397"
+};
 let db=null,auth=null,editing=null,items=[];
 const demoSeed=[
  {id:"a1",name:"someone",userId:"8793258134",vip:true,skipAll:false,live:true},
