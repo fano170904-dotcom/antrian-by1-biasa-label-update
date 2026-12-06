@@ -24,23 +24,89 @@ button{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:poin
 .adminrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #292929;padding:10px;border-radius:12px;margin-top:8px}.adminrow small{color:#888;display:block;margin-top:4px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}
 #login{display:none;margin-top:16px}.loginrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .note{font-size:12px;color:#777;line-height:1.5;margin-top:14px}
-/* Overlay LIVE Studio: desain kartu tetap seperti halaman utama, hanya kanvas luar transparan. */
-body.overlay{background:transparent!important;display:flex;align-items:center;justify-content:center;padding:0;margin:0;width:100%;height:100vh;min-height:100vh;overflow:hidden}
-.overlay .app{width:100%;height:100vh;max-height:100vh;margin:0;background:#030303;border:1px solid #171717;border-radius:28px;padding:clamp(14px,2.2vw,30px);box-shadow:none;overflow:hidden;display:flex;flex-direction:column}
-.overlay header{flex:0 0 auto;display:flex;font-size:clamp(18px,3vw,30px);padding:8px 0 18px;letter-spacing:clamp(2px,0.5vw,5px)}
-.overlay header span{font-size:clamp(18px,2.5vw,24px)}
-.overlay .list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin-top:16px;gap:10px;scrollbar-width:none}
+/* Overlay LIVE Studio: pertahankan ukuran dan jarak kartu dari desain asli. */
+body.overlay{
+  background:transparent!important;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  padding:0;
+  margin:0;
+  width:100%;
+  min-height:100vh;
+  overflow:hidden;
+}
+.overlay .app{
+  width:min(100%,760px);
+  height:auto;
+  max-height:100vh;
+  margin:0;
+  background:#030303;
+  border:1px solid #171717;
+  border-radius:28px;
+  padding:30px 28px 34px;
+  box-shadow:none;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.overlay header{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(20px,4vw,30px);
+  padding:12px 0 27px;
+  letter-spacing:5px;
+}
+.overlay header span{font-size:24px}
+.overlay .list{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  flex:0 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  margin-top:24px;
+  gap:13px;
+  scrollbar-width:none;
+}
 .overlay .list::-webkit-scrollbar{display:none}
-.overlay .item{flex:0 0 auto;background:#080808;border-color:#292929;padding:clamp(9px,1.5vw,18px);min-height:clamp(68px,8vw,100px);border-radius:18px;gap:clamp(10px,1.5vw,18px)}
-.overlay .item:first-child{border-color:#343434;background:linear-gradient(110deg,#111,#080808)}
-.overlay .num{width:clamp(42px,5vw,66px);height:clamp(42px,5vw,66px);flex:0 0 clamp(42px,5vw,66px);font-size:clamp(19px,2.3vw,30px);border-radius:15px}
-.overlay .name{font-size:clamp(16px,2.2vw,28px)}
-.overlay .meta{font-size:clamp(11px,1.5vw,18px);margin-top:5px;gap:8px}
-.overlay .tag{font-size:clamp(9px,1vw,13px);padding:6px 9px}
-.overlay .live{font-size:clamp(10px,1.3vw,17px);padding:10px 14px;border-radius:11px;flex:0 0 auto}
+.overlay .item{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px 16px;
+  min-height:112px;
+  flex:0 0 auto;
+  border:1px solid transparent;
+  border-radius:22px;
+  background:#080808;
+}
+.overlay .item:first-child{
+  border-color:#343434;
+  background:linear-gradient(110deg,#111,#080808);
+}
+.overlay .num{
+  width:66px;
+  height:66px;
+  flex:0 0 66px;
+  border-radius:18px;
+  font-size:30px;
+}
+.overlay .name{font-size:clamp(20px,4vw,28px)}
+.overlay .meta{font-size:18px;margin-top:7px;gap:12px}
+.overlay .tag{font-size:13px;padding:7px 12px}
+.overlay .live{font-size:17px;padding:13px 19px;border-radius:13px;flex:0 0 auto}
 .overlay .toolbar,.overlay #admin{display:none!important}
-@media(max-width:520px){.overlay .app{width:100%;height:100vh;padding:12px;border-radius:18px}.overlay .item{min-height:68px;border-radius:14px}.overlay .list{gap:8px}.overlay header{padding-bottom:14px}}
-@media(max-width:520px){body{padding:12px}.app{padding:20px 14px;border-radius:22px}.item{gap:12px;padding:14px 10px;min-height:94px}.num{width:54px;height:54px;flex-basis:54px;border-radius:15px;font-size:24px}.meta{font-size:14px;gap:8px}.live{font-size:13px;padding:10px}.formgrid,.loginrow{grid-template-columns:1fr}.adminrow{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){
+  .overlay .app{width:100%;max-height:100vh;padding:20px 14px;border-radius:22px}
+  .overlay .item{gap:12px;padding:14px 10px;min-height:94px;border-radius:16px}
+  .overlay .num{width:54px;height:54px;flex-basis:54px;border-radius:15px;font-size:24px}
+  .overlay .meta{font-size:14px;gap:8px}
+  .overlay .live{font-size:13px;padding:10px}
+}
 </style>
 </head>
 <body>
